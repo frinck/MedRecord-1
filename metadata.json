@@ -1,0 +1,7 @@
+{
+  "name": "MedRecord",
+  "description": "A local-first, privacy-focused medical record management application.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}
