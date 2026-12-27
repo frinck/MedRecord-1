@@ -3,16 +3,23 @@ export enum Screen {
   RECORDS = 'records',
   IMPORT = 'import',
   PROFILE = 'profile',
-  METRIC_DETAILS = 'metric_details'
+  METRIC_DETAILS = 'metric_details',
 }
+
+export type RecordType = 'lab' | 'prescription' | 'imaging' | 'vaccine';
+export type RecordStatus = 'normal' | 'abnormal' | 'pending';
+export type MetricStatus = 'normal' | 'warning' | 'critical' | 'optimal';
+export type MetricCategory = 'vitals' | 'labs' | 'body';
+export type MetricTrend = 'up' | 'down' | 'stable';
+export type SortOrder = 'newest' | 'oldest';
 
 export interface MedicalRecord {
   id: string;
   title: string;
   facility: string;
   date: string;
-  type: 'lab' | 'prescription' | 'imaging' | 'vaccine';
-  status?: 'normal' | 'abnormal' | 'pending';
+  type: RecordType;
+  status?: RecordStatus;
   imageUrl?: string;
   details?: string;
 }
@@ -22,10 +29,10 @@ export interface ImportItem {
   filename: string;
   size: string;
   type: 'pdf' | 'image';
-  detectedType?: 'Lab Report' | 'Prescription' | 'Invoice';
+  detectedType?: string;
   confidence: 'high' | 'medium' | 'low';
   previewUrl: string;
-  status: 'processing' | 'ready' | 'needs_review';
+  status: 'processing' | 'ready' | 'needs_review' | 'error';
 }
 
 export interface MetricHistoryItem {
@@ -41,18 +48,17 @@ export interface Metric {
   subtitle?: string;
   value: string | number;
   unit: string;
-  status: 'normal' | 'warning' | 'critical' | 'optimal';
-  trend?: 'up' | 'down' | 'stable';
+  status: MetricStatus;
+  trend?: MetricTrend;
   trendValue?: string;
-  category: 'vitals' | 'labs' | 'body';
+  category: MetricCategory;
   history: MetricHistoryItem[];
   hasChart?: boolean;
 }
 
-export interface VitalData {
-  value: number;
-  unit: string;
-  status: 'normal' | 'high' | 'low';
-  trend?: number; // Change from last reading
-  history: { value: number; date: string }[];
+export interface HealthBackupPayload {
+  schemaVersion: number;
+  exportedAt: string;
+  records: MedicalRecord[];
+  metrics: Metric[];
 }
